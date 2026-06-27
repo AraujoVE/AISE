@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AISE</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/update_data.js"></script>
+    <script src="js/drag_and_drop.js"></script>
+    <script src="js/std_events.js"></script>
+    <link rel="stylesheet" href="./style.css" type="text/css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="icon" href="images/aise_logo.png" type="image/png">
+</head>
+<body>
+    <header>
+        <div class="d-flex row">
+            <div class="d-flex col">
+                <div class="container p-0 py-2">
+                    <div class="d-flex flex-row align-items-center" style="height: 2.5rem;">
+                        <img src="images/aise_logo.png" class="h-100 me-2 py-1">
+                        <i class="bi bi-search text-white fs-5"></i>
+                        <input type="search" name="a" id="search-bar" class="form-control text-white transparent-search">
+                        <div class="py-2 mx-2 h-100"><div class="vr h-100 custom-vr"></div></div>
+                        <a href="http://google.com" target="_blank" class="flex-row d-flex link-light header-link">
+                            <i class="bi bi-database text-white"></i>
+                            <span class="text-white">Data</span>
+                        </a>
+                        <div class="py-2 mx-2 h-100"><div class="vr h-100 custom-vr"></div></div>
+                        <a href="http://google.com" target="_blank" class="flex-row d-flex link-light header-link">
+                            <i class="text-white bi bi-file-earmark-text"></i>
+                            <span class="text-white">Guide</span>
+                        </a>
+                        <div class="py-2 mx-2 h-100"><div class="vr h-100 custom-vr"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>        
+    </header>
+    <main class="container py-4">
+        <div class="col">
+            <div class="row">
+                <div class="card">
+                    <h2>Image annotation config in JSON format</h2>
+                    <form id="json-input" class="w-100">
+                        <div class="drop-zone" id="json-drop-zone">
+                            <label for="json-upload" class="large-button btn btn-warning btn-lg text-dark">
+                                Choose a JSON file
+                            </label>
+                            <input id="json-upload" type="file" accept="application/json,.json" />
+                            <br/>
+                            or drop it here
+                        </div>
+                        <br/>
+                    </form>
+                    <div class="loader d-none pe-none" id="json-upload-loader"></div>
+                    <div id="json-display" class="d-none pe-none d-flex flex-column align-items-center">
+                        <div class="border border-danger d-flex flex-column align-items-center p-3 mb-4">
+                            <i class="bi bi-filetype-json big-icon"></i>
+                            <span id="json-filename"></span>
+                        </div>
+                        <button id="json-cancel-selection" class="large-button btn btn-danger btn-lg text-white">Cancel JSON Selection</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>Image table data in TSV format</h2>
+                    <form id="tsv-input" class="w-100">
+                        <div class="drop-zone" id="tsv-drop-zone">
+                            <label for="tsv-upload" class="large-button btn btn-warning btn-lg text-dark">
+                                Choose a TSV file
+                            </label>
+                            <input id="tsv-upload" type="file" accept=".tsv,text/tab-separated-values,text/plain" />
+                            <br/>
+                            or drop it here
+                        </div>
+                        <br/>
+                    </form>
+                    <div class="loader d-none pe-none" id="tsv-upload-loader"></div>
+                    <div id="tsv-display" class="d-none pe-none d-flex flex-column align-items-center">
+                        <div class="border border-danger d-flex flex-column align-items-center p-3 mb-4">
+                            <i class="bi bi-filetype-csv big-icon"></i>
+                            <span id="tsv-filename"></span>
+                        </div>
+                        <button id="tsv-cancel-selection" class="large-button btn btn-danger btn-lg text-white">Cancel TSV Selection</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h2>ZIP of a folder containing .png files only</h2>
+                    <form id="zip-input" class="w-100">
+                        <div class="drop-zone" id="zip-drop-zone">
+                            <label for="zip-upload" class="large-button btn btn-warning btn-lg text-dark">
+                                Choose a ZIP file
+                            </label>
+                            <input id="zip-upload" type="file" accept=".zip,text/tab-separated-values,text/plain" />
+                            <br/>
+                            or drop it here
+                        </div>
+                        <br/>
+                    </form>
+                    <div class="loader d-none pe-none" id="zip-upload-loader"></div>
+                    <div id="zip-display" class="d-none pe-none d-flex flex-column align-items-center">
+                        <div class="border border-danger d-flex flex-column align-items-center p-3 mb-4">
+                            <i class="bi bi-file-zip big-icon"></i>
+                            <span id="zip-filename"></span>
+                        </div>
+                        <button id="zip-cancel-selection" class="large-button btn btn-danger btn-lg text-white">Cancel Zip Selection</button>
+                    </div>
+                </div>
+                <button id="update-data-button" class="large-button btn btn-success btn-lg text-white w-100 disabled">Update Data</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
